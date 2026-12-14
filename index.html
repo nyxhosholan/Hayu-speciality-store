@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayu Speciality Store – Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF6;
+  --ink: #24231F;
+  --muted: #6B6A63;
+  --rule: #D6D4CA;
+  --panel: #F2F1EA;
+  --focus: #24231F;
+  --map: rgba(36,35,31,.07);
+  --serif: "Cormorant Garamond", "Optima", Georgia, serif;
+  --sans: "Jost", "Segoe UI", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #141414;
+  --ink: #EDEDE9;
+  --muted: #9B9B95;
+  --rule: #34342F;
+  --panel: #1C1C1B;
+  --focus: #EDEDE9;
+  --map: rgba(237,237,233,.07);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.5;
+  transition: background .35s ease, color .35s ease;
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- header ---------- */
+header {
+  position: relative;
+  text-align: center;
+  padding: 72px 20px 56px;
+  overflow: hidden;
+}
+header::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='300' fill='none' stroke='%23888' stroke-width='1.2'><rect x='10' y='12' width='70' height='52'/><rect x='96' y='12' width='44' height='80'/><rect x='156' y='24' width='90' height='40'/><rect x='262' y='10' width='80' height='70'/><rect x='10' y='80' width='60' height='90'/><rect x='156' y='84' width='56' height='60'/><rect x='230' y='96' width='110' height='46'/><rect x='88' y='112' width='54' height='58'/><rect x='10' y='190' width='100' height='94'/><rect x='128' y='162' width='70' height='56'/><rect x='214' y='162' width='60' height='110'/><rect x='290' y='160' width='54' height='60'/><rect x='128' y='234' width='70' height='50'/><rect x='290' y='236' width='56' height='50'/></svg>");
+  background-size: 360px 300px;
+  opacity: .5;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 95%);
+          mask-image: linear-gradient(to bottom, #000 0%, transparent 95%);
+  filter: opacity(.35);
+  pointer-events: none;
+}
+[data-theme="dark"] header::before { filter: opacity(.22) invert(1); }
+header > * { position: relative; }
+
+.mark { width: 96px; height: auto; color: var(--ink); }
+.mark path { fill: none; stroke: currentColor; stroke-width: 8; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mark path { stroke-dashoffset: 1; animation: draw 1.8s .2s cubic-bezier(.5,0,.2,1) forwards; }
+  .mark path:nth-child(2) { animation-delay: .35s; }
+  .mark path:nth-child(3) { animation-delay: .5s; }
+  .mark path:nth-child(4) { animation-delay: .8s; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+h1 {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(64px, 17vw, 112px);
+  line-height: 1;
+  letter-spacing: .02em;
+}
+.sub {
+  margin: 14px 0 0;
+  font-weight: 300;
+  font-size: clamp(12px, 3.2vw, 15px);
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  padding-left: .42em;
+}
+
+/* theme switch */
+.theme {
+  position: absolute !important;
+  top: 18px; right: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 14px 0 12px;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 999px;
+  font: 400 13px var(--sans); letter-spacing: .04em;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.theme:hover { border-color: var(--ink); }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun { display: none; }
+[data-theme="dark"] .theme .sun { display: block; }
+[data-theme="dark"] .theme .moon { display: none; }
+
+/* ---------- menu ---------- */
+main { max-width: 720px; margin: 0 auto; padding: 0 20px 72px; }
+
+.category-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+}
+h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 7vw, 40px);
+  line-height: 1.1;
+}
+.currency { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.cats {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 -20px; padding: 14px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  scrollbar-width: none;
+  transition: background .35s;
+}
+.cats::-webkit-scrollbar { display: none; }
+.cats button {
+  flex: none; height: 38px; padding: 0 16px;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--rule); border-radius: 999px;
+  font: 400 14px var(--sans); white-space: nowrap; cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.cats button:hover { color: var(--ink); border-color: var(--ink); }
+.cats button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.category-head { margin-top: 28px; }
+.group-title { margin: 28px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.1; }
+.search { margin: 22px 0 8px; position: relative; }
+.search input {
+  width: 100%; height: 48px;
+  padding: 0 16px 0 44px;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid transparent; border-radius: 4px;
+  font: 400 16px var(--sans);
+  transition: border-color .2s, background .35s;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:hover { border-color: var(--rule); }
+.search svg { position: absolute; left: 14px; top: 14px; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.name { font-size: 17px; font-weight: 400; }
+.size { font-size: 14px; font-weight: 300; color: var(--muted); white-space: nowrap; }
+.leader { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--muted); opacity: .5; transform: translateY(-4px); }
+.price { font-family: var(--serif); font-weight: 600; font-size: 22px; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+
+@media (max-width: 520px) {
+  li { flex-wrap: wrap; row-gap: 0; }
+  .leader { display: none; }
+  .name { flex: 1 1 100%; }
+  .size { flex: 1; }
+  .price { text-align: right; margin-top: -2px; }
+}
+
+.empty { padding: 48px 0; color: var(--muted); text-align: center; }
+[hidden] { display: none !important; }
+
+/* ---------- footer ---------- */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 40px 20px 56px;
+  text-align: center;
+}
+footer { padding-top: 0; }
+.store { margin: 0 auto; max-width: 520px; }
+.store img {
+  display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 96%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 96%);
+}
+footer .where {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: -76px 0 26px; position: relative;
+  font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 6.5vw, 32px); line-height: 1.1;
+}
+footer .where svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
+.contacts a {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--ink); text-decoration: none; font-size: 16px;
+  min-height: 44px;
+  border-bottom: 1px solid transparent;
+}
+.contacts a:hover { border-bottom-color: var(--ink); }
+.contacts svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark theme">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <span id="themeLabel">Dark</span>
+  </button>
+
+  <svg class="mark" viewBox="420 92 306 282" aria-hidden="true">
+    <path pathLength="1" d="M573 104 C602 134 614 176 601 208 C595 228 586 246 573 263 C560 246 551 228 545 208 C532 176 544 134 573 104 Z"/>
+    <path pathLength="1" d="M433 217 C492 211 541 232 557 289 C561 306 565 320 571 333 C490 332 430 290 433 217 Z"/>
+    <path pathLength="1" d="M713 217 C654 211 605 232 589 289 C585 306 581 320 575 333 C656 332 716 290 713 217 Z"/>
+    <path pathLength="1" d="M567 327 L573 361 L579 327"/>
+  </svg>
+  <h1>HAYU</h1>
+  <p class="sub">Speciality Store</p>
+</header>
+
+<main>
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
+
+  <div class="category-head">
+    <h2 id="catTitle"></h2>
+    <span class="currency">Prices in Birr</span>
+  </div>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
+  </div>
+
+  <ul id="list"></ul>
+  <p class="empty" id="empty" hidden></p>
+</main>
+
+<footer>
+  <div class="store"><img src="front.jpg" alt="Hayu Speciality Store storefront with illuminated sign" width="720" height="900" loading="lazy"></div>
+  <p class="where">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    Jimma post office
+  </p>
+  <div class="contacts">
+    <a href="https://instagram.com/hayuspecialitystore" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>
+      @hayuspecialitystore
+    </a>
+    <a href="https://t.me/hayuspecialitystore" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3.2-4.5L19 19z"/><path d="M9 13.2L21 4"/></svg>
+      Telegram
+    </a>
+    <a href="https://www.tiktok.com/@hayustore.jimma" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 5 4.5"/></svg>
+      @hayustore.jimma
+    </a>
+    <a href="tel:+251991428958">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      +251 991 428 958
+    </a>
+  </div>
+</footer>
+
+<script>
+const categories = [
+  "Hair Growth & Oils", "Oral Hygiene", "Body Wash & Soap", "Deodorant & Grooming",
+  "Snacks & Sweets", "Supplements", "Shampoo & Conditioner", "Maternity & Napkins",
+  "Healthy Nutrition", "Feminine Hygiene", "Baby Nutrition", "Baby Milk",
+  "Baby Cosmetics", "Cleanser & Moisturiser", "Advanced Skincare", "Bath & Body",
+  "Lotion & Vaseline"
+];
+
+const menu = {
+  "Lotion & Vaseline": [
+  ["Vaseline original healing jelly", "375g", 3400],
+  ["Vaseline baby healing jelly", "375g", 3400],
+  ["Vaseline cocoa original healing jelly", "212g", 2500],
+  ["Equate petroleum jelly, cocoa", "212g", 2500],
+  ["Equate petroleum jelly", "368g", 3500],
+  ["Dabur Herboline", "425ml", 1800],
+  ["Dabur Herboline", "115ml", 500],
+  ["Eucerin healing ointment", "", 6300],
+  ["Nivea Men", "", 2500],
+  ["Queen Helena cocoa butter", "", 3800],
+  ["Savanna African shea butter", "", 2700],
+  ["Nuba shea butter", "", 2700],
+  ["Aveeno daily moisturising lotion", "709ml", 5000],
+  ["Dove nourishing secrets lotion", "500ml", 3500],
+  ["Nivea Ekram lotion", "", 3500],
+  ["St Ives lotion", "", 2000],
+  ["EOS lotion", "", 5000],
+  ["Lacura lotion", "", 3500],
+  ["Vaseline dry skin repair lotion", "", 3400],
+  ["Equate beauty lotion", "", 3500],
+  ["Amlactin healing lotion", "", 5500],
+  ["Palmer’s shea butter formula raw shea nourish body oil", "", 4000],
+  ["Equate body oil", "", 3500],
+  ["Nivea lotion (Dubai)", "", 1800],
+  ["Lait 72hr lotion", "", 1800],
+  ["Cornell’s aqueous lotion", "", 1500],
+  ["Cosmo lotion", "", 1600],
+  ["Cosmo shea butter lotion", "", 900],
+  ["Raw African shea butter", "", 2200]
+  ]
+};
+
+const cats = document.getElementById('cats');
+const catTitle = document.getElementById('catTitle');
+const list = document.getElementById('list');
+const empty = document.getElementById('empty');
+const q = document.getElementById('q');
+const fmt = n => n.toLocaleString('en-US');
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const slug = c => c.toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const fromHash = () => categories.find(c => slug(c) === decodeURIComponent(location.hash.slice(1)));
+let active = fromHash() || "Lotion & Vaseline";
+
+const row = ([n, s, p]) =>
+  `<li><span class="name">${esc(n)}</span>${s ? `<span class="size">${s}</span>` : ''}<span class="leader"></span><span class="price">${fmt(p)}</span></li>`;
+
+function renderTabs() {
+  cats.innerHTML = categories.map(c =>
+    `<button type="button" data-c="${esc(c)}" aria-pressed="${c === active}">${esc(c)}</button>`).join('');
+  const on = cats.querySelector('[aria-pressed="true"]');
+  if (on) cats.scrollLeft = on.offsetLeft - 20;
+}
+
+function render() {
+  const f = q.value.trim().toLowerCase();
+  document.querySelector('.category-head').hidden = !!f;
+  cats.hidden = !!f;
+  if (f) {
+    let html = '', found = 0;
+    for (const c of categories) {
+      const hits = (menu[c] || []).filter(([n, s]) => (n + ' ' + s).toLowerCase().includes(f));
+      if (hits.length) { found += hits.length; html += `<li class="group-title" style="display:block">${esc(c)}</li>` + hits.map(row).join(''); }
+    }
+    list.innerHTML = html;
+    empty.textContent = 'No products match your search. Try a shorter name, like “shea” or “Nivea”.';
+    empty.hidden = found > 0;
+  } else {
+    catTitle.textContent = active;
+    const items = menu[active] || [];
+    list.innerHTML = items.map(row).join('');
+    empty.textContent = 'Products for this category are coming soon.';
+    empty.hidden = items.length > 0;
+  }
+}
+
+cats.addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]');
+  if (!b) return;
+  active = b.dataset.c;
+  try { history.replaceState(null, '', '#' + slug(active)); } catch (err) { location.hash = slug(active); }
+  renderTabs();
+  render();
+});
+window.addEventListener('hashchange', () => {
+  const c = fromHash();
+  if (c && c !== active) { active = c; renderTabs(); render(); }
+});
+q.addEventListener('input', render);
+renderTabs();
+render();
+if (fromHash()) setTimeout(() => cats.scrollIntoView({ block: 'start' }), 60);
+
+/* theme switch */
+const root = document.documentElement;
+const btn = document.getElementById('themeBtn');
+const label = document.getElementById('themeLabel');
+
+function setTheme(t) {
+  root.setAttribute('data-theme', t);
+  const next = t === 'dark' ? 'light' : 'dark';
+  label.textContent = next === 'dark' ? 'Dark' : 'Light';
+  btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+  try { localStorage.setItem('hayu-theme', t); } catch (e) {}
+}
+let saved = null;
+try { saved = localStorage.getItem('hayu-theme'); } catch (e) {}
+setTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+btn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+</script>
+</body>
+</html>
